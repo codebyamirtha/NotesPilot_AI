@@ -5,6 +5,8 @@ automatically organizes it into structured notes, summaries, keywords, practice 
 and an OpenAI-powered Student Supporter AI tutor — so students can focus on understanding class instead of
 writing everything down.
 
+🌐 **Live website:** https://notespilot-ai.vercel.app
+
 This build uses **only basic, dependency-light code** so it runs cleanly in
 VS Code with no paid API keys required.
 

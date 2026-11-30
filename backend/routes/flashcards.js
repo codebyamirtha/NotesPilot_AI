@@ -2,24 +2,15 @@ const express = require("express");
 const router = express.Router();
 const path = require("path");
 const fs = require("fs");
-const { readDb } = require("../utils/db");
+const { readDb, readDoc, writeDoc } = require("../utils/db");
 const { verifyToken } = require("../middleware/auth");
 
-const FLASHCARDS_DB = path.join(__dirname, "../data/flashcards_progress.json");
-
 function readFlashcardsProgress() {
-  if (!fs.existsSync(FLASHCARDS_DB)) return {};
-  try {
-    return JSON.parse(fs.readFileSync(FLASHCARDS_DB, "utf-8"));
-  } catch {
-    return {};
-  }
+  return readDoc("flashcards");
 }
 
 function saveFlashcardsProgress(data) {
-  const dir = path.dirname(FLASHCARDS_DB);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(FLASHCARDS_DB, JSON.stringify(data, null, 2));
+  writeDoc("flashcards", data);
 }
 
 // Helper to extract cards from a lecture object

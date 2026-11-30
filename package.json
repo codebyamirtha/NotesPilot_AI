@@ -1,0 +1,18 @@
+{
+  "name": "notespilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NotesPilot AI - Vercel deployment root",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  }
+}
